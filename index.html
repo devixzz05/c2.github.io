@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyNest | Learn Better, Together</title>
+  <style>
+/* EDIT ZONE 1: COLOURS AND FONTS */
+:root {
+  --main-color: #1E3A8A;
+  --background-color: #F1F5F9;
+  --accent-color: #C2410C;
+  --text-color: #1F2937;
+  --heading-font: "Trebuchet MS", sans-serif;
+  --body-font: Verdana, sans-serif;
+  --corner: 12px;
+
+  /* EDIT ZONE 2: ANIMATION */
+  --fade-time: 0.8s;
+  --fade-distance: 40px;
+  --hover-time: 0.3s;
+  --hover-lift: -8px;
+}
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      font-family: var(--body-font);
+      color: var(--text-color);
+      background: var(--background-color);
+      line-height: 1.7;
+    }
+    h1, h2, h3 { font-family: var(--heading-font); line-height: 1.2; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, 90%); margin: auto; }
+    header {
+      background: white; position: sticky; top: 0; z-index: 10;
+      box-shadow: 0 2px 12px rgba(31,41,55,.08);
+    }
+    .nav {
+      min-height: 72px; display: flex; align-items: center;
+      justify-content: space-between; gap: 20px;
+    }
+    .logo { color: var(--main-color); font: bold 1.45rem var(--heading-font); }
+    .logo span { color: var(--accent-color); }
+    nav { display: flex; align-items: center; gap: 22px; }
+    nav a { font-size: .9rem; font-weight: bold; }
+    nav a:hover { color: var(--accent-color); }
+    .menu-toggle {
+      display: none; border: 0; background: transparent;
+      color: var(--main-color); font-size: 1.7rem; cursor: pointer;
+    }
+    .hero {
+      background: linear-gradient(130deg, var(--main-color), #3157ad);
+      color: white; padding: 95px 0; text-align: center;
+    }
+    .hero .eyebrow { color: #dbeafe; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; }
+    .hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); margin: 15px 0; }
+    .hero p { max-width: 650px; margin: 0 auto 28px; color: #e8efff; }
+    .btn {
+      display: inline-block; background: var(--accent-color); color: white;
+      padding: 13px 23px; border-radius: var(--corner); font-weight: bold;
+      border: 2px solid var(--accent-color); transition: transform var(--hover-time), background var(--hover-time);
+    }
+    .btn:hover { transform: translateY(-3px); background: #9a3412; }
+    section { padding: 75px 0; }
+    .section-heading { text-align: center; margin-bottom: 38px; }
+    .section-heading h2 { color: var(--main-color); font-size: clamp(1.8rem, 4vw, 2.5rem); }
+    .section-heading p { margin-top: 10px; color: #64748b; }
+    .about-content {
+      max-width: 780px; margin: auto; text-align: center;
+      background: white; padding: 30px; border-radius: var(--corner);
+      box-shadow: 0 8px 24px rgba(31,41,55,.05);
+    }
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .card {
+      background: white; border-radius: var(--corner); padding: 25px 20px;
+      text-align: center; box-shadow: 0 8px 24px rgba(31,41,55,.06);
+      transition: transform var(--hover-time), box-shadow var(--hover-time);
+    }
+    .card:hover { transform: translateY(var(--hover-lift)); box-shadow: 0 14px 28px rgba(31,41,55,.12); }
+    .card .emoji { font-size: 2.5rem; margin-bottom: 12px; }
+    .card h3 { color: var(--main-color); margin-bottom: 9px; font-size: 1.15rem; }
+    .card p { color: #64748b; font-size: .9rem; }
+    .hours-wrap {
+      background: white; border-radius: var(--corner); padding: 30px;
+      max-width: 650px; margin: auto; text-align: center;
+    }
+    .status {
+      display: inline-block; margin: 15px 0 5px; padding: 7px 15px;
+      border-radius: 30px; font-weight: bold; background: #dcfce7; color: #166534;
+    }
+    .status.closed { background: #fee2e2; color: #991b1b; }
+    .faq-list { max-width: 800px; margin: auto; }
+    .faq-item { background: white; margin-bottom: 12px; border-radius: var(--corner); overflow: hidden; }
+    .faq-question {
+      width: 100%; padding: 19px 22px; text-align: left; border: 0;
+      background: white; color: var(--main-color); font: bold 1rem var(--body-font);
+      display: flex; justify-content: space-between; gap: 15px; cursor: pointer;
+    }
+    .faq-question:hover { color: var(--accent-color); }
+    .faq-answer { display: none; padding: 0 22px 20px; color: #64748b; }
+    .faq-item.active .faq-answer { display: block; }
+    .contact-card {
+      max-width: 700px; margin: auto; text-align: center;
+      background: var(--main-color); color: white; padding: 35px;
+      border-radius: var(--corner);
+    }
+    .contact-card h2 { margin-bottom: 12px; }
+    .contact-card p { color: #e2e8f0; margin: 7px 0; }
+    footer { background: #172554; color: #dbeafe; text-align: center; padding: 22px 0; font-size: .85rem; }
+    .reveal {
+      opacity:  0; transform: translateY(var(--fade-distance));
+      transition: opacity var(--fade-time) ease, transform var(--fade-time) ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 850px) {
+      .cards { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 650px) {
+      .menu-toggle { display: block; }
+      nav {
+        display: none; position: absolute; top: 72px; left: 0; right: 0;
+        background: white; padding: 18px 5%; flex-direction: column; align-items: flex-start;
+        box-shadow: 0 8px 12px rgba(31,41,55,.08);
+      }
+      nav.open { display: flex; }
+      .hero { padding: 75px 0; }
+      section { padding: 58px 0; }
+      .cards { grid-template-columns: 1fr; }
+      .about-content, .hours-wrap, .contact-card { padding: 24px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER SECTION -->
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#home">Study<span>Nest</span> 📚</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      <nav id="mainNav">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Programs</a>
+        <a href="#hours">Hours</a>
+        <a href="#faqs">FAQs</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <p class="eyebrow">A little progress every day</p>
+        <h1>Make learning feel easier</h1>
+        <p>A friendly learning space for students to build confidence, understand new topics and prepare for exams.</p>
+        <a class="btn" href="#services">Explore Our Programs</a>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="reveal">
+      <div class="container">
+        <div class="section-heading">
+          <h2>About StudyNest</h2>
+          <p>A simple place to focus, learn and grow.</p>
+        </div>
+        <div class="about-content">
+          <p>StudyNest is an imaginary student learning hub designed to make studying more organised and enjoyable. Explore learning support, build good study habits and take one topic at a time.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="reveal">
+      <div class="container">
+        <div class="section-heading">
+          <h2>What You Can Explore</h2>
+          <p>Learning support for different study needs.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="emoji">🧠</div>
+            <h3>Concept Learning</h3>
+            <p>Break difficult topics into simple, understandable ideas.</p>
+          </article>
+          <article class="card">
+            <div class="emoji">📝</div>
+            <h3>Exam Preparation</h3>
+            <p>Organise revision and practise important questions.</p>
+          </article>
+          <article class="card">
+            <div class="emoji">💻</div>
+            <h3>Computer Basics</h3>
+            <p>Explore computer fundamentals and digital skills.</p>
+          </article>
+          <article class="card">
+            <div class="emoji">🎯</div>
+            <h3>Study Planning</h3>
+            <p>Create a manageable routine and track learning goals.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPENING HOURS SECTION -->
+    <section id="hours" class="reveal">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Opening Hours</h2>
+          <p>Plan your visit during our daily opening hours.</p>
+        </div>
+        <div class="hours-wrap">
+          <div class="emoji">🕙</div>
+          <h3>Every Day</h3>
+          <p>10:00 AM – 8:00 PM</p>
+          <div id="openStatus" class="status" aria-live="polite">Checking status...</div>
+          <p id="statusMessage">Our current availability is shown above.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faqs" class="reveal">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Frequently Asked Questions</h2>
+          <p>Quick answers to common questions.</p>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">Who can visit StudyNest? <span>＋</span></button>
+            <div class="faq-answer"><p>Students who want a calm and organised approach to learning can explore StudyNest.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">What learning support is available? <span>＋</span></button>
+            <div class="faq-answer"><p>Concept learning, exam preparation, computer basics and study planning are featured on this page.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">How can I know more about joining? <span>＋</span></button>
+            <div class="faq-answer"><p>Add details here. Contact information and joining instructions can be added when they are available.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="reveal">
+      <div class="container">
+        <div class="contact-card">
+          <h2>Come Say Hello! 👋</h2>
+          <p>Want to know more about StudyNest?</p>
+          <p><strong>Address:</strong> Add details here</p>
+          <p><strong>Phone:</strong> Add details here</p>
+          <p><strong>Email:</strong> Add details here</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER SECTION -->
+  <footer>
+    <div class="container">
+      <p>© 2026 StudyNest. A simple space for learning and growth.</p>
+    </div>
+  </footer>
+
+  <script>
+    // EDIT ZONE 3: SETTINGS
+    const FADE_START = 0.2;
+    const OPEN_HOUR = 10;
+    const CLOSE_HOUR = 20;
+
+    // Mobile menu
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", isOpen);
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    // Close mobile menu after choosing a section
+    mainNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // FAQ accordion
+    document.querySelectorAll(".faq-question").forEach(button => {
+      button.addEventListener("click", () => {
+        const item = button.parentElement;
+        const isActive = item.classList.toggle("active");
+        button.setAttribute("aria-expanded", isActive);
+        button.querySelector("span").textContent = isActive ? "−" : "＋";
+      });
+    });
+
+    // Show current opening status using the visitor's local time
+    function updateOpenStatus() {
+      const now = new Date();
+      const currentHour = now.getHours();
+      const isOpen = currentHour >= OPEN_HOUR && currentHour < CLOSE_HOUR;
+      const status = document.getElementById("openStatus");
+      const message = document.getElementById("statusMessage");
+
+      status.textContent = isOpen ? "● Open now" : "● Closed";
+      status.classList.toggle("closed", !isOpen);
+      message.textContent = isOpen
+        ? "We're within today's opening hours. You can plan your visit."
+        : "We're currently closed. Our daily hours are 10:00 AM to 8:00 PM.";
+    }
+    updateOpenStatus();
+    setInterval(updateOpenStatus, 60000);
+
+    // Reveal sections as they enter the viewport
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: FADE_START });
+
+    document.querySelectorAll(".reveal").forEach(section => revealObserver.observe(section));
+  </script>
+</body>
+</html>
